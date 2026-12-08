@@ -6,6 +6,12 @@ resource "ionoscloud_k8s_cluster" "cluster" {
     time            = format("%02d:00:00Z", var.maintenance_hour)
   }
   api_subnet_allow_list = local.api_subnet_allow_list
+  dynamic "s3_buckets" {
+    for_each = var.audit_log_s3_bucket_name == null ? [] : [var.audit_log_s3_bucket_name]
+    content {
+      name = s3_buckets.value
+    }
+  }
 }
 
 #----
