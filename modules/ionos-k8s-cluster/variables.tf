@@ -108,6 +108,12 @@ variable "api_subnet_allow_list" {
   default = null
 }
 
+variable "audit_log_s3_bucket_name" {
+  type        = string
+  description = "Name of an existing IONOS S3 Object Storage bucket used for storing Kubernetes API audit logs. If null, audit logging is not configured."
+  default     = null
+}
+
 variable "public_ip_pool_zone1" {
   type    = list(list(string))
   default = null
